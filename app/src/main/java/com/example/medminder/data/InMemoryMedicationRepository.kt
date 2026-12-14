@@ -35,6 +35,8 @@ object InMemoryMedicationRepository : MedicationRepository {
     override val medications: Flow<List<Medication>> = _medications
     override val doses: Flow<List<DoseLog>> = _doses
 
+    override suspend fun syncToday() { /* nothing to do: the in-memory doses are created up front */ }
+
     override suspend fun addMedication(medication: Medication) {
         val saved = medication.copy(id = UUID.randomUUID().toString())
         _medications.update { it + saved }

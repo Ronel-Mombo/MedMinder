@@ -15,7 +15,8 @@ data class Medication(
     val instructions: String = "",
     val timeOfDay: String = "08:00",      // 24-hour time of the daily dose
     val pillsRemaining: Int = 30,
-    val refillThreshold: Int = 5          // warn the user at or below this number
+    val refillThreshold: Int = 5,         // warn the user at or below this number
+    val lowStock: Boolean = false         // saved in Firestore so a query can find low-stock medicines
 ) {
     /** True when stock is low enough that the user should reorder. */
     fun needsRefill(): Boolean = pillsRemaining <= refillThreshold

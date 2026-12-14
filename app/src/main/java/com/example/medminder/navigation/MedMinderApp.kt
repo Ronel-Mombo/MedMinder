@@ -16,7 +16,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -51,7 +50,7 @@ private val bottomTabs = listOf(
 
 /** Root composable: the bottom bar plus the NavHost that swaps screens. */
 @Composable
-fun MedMinderApp(viewModel: MedViewModel = viewModel()) {
+fun MedMinderApp(viewModel: MedViewModel, userEmail: String, onSignOut: () -> Unit) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
@@ -114,7 +113,7 @@ fun MedMinderApp(viewModel: MedViewModel = viewModel()) {
                 HistoryScreen(doses = doses)
             }
             composable(Routes.SETTINGS) {
-                SettingsScreen()
+                SettingsScreen(email = userEmail, onSignOut = onSignOut)
             }
             composable(Routes.ADD_MEDICATION) {
                 AddMedicationScreen(

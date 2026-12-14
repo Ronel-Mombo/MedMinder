@@ -16,5 +16,7 @@ data class DoseLog(
     val medicationName: String = "",
     val strength: String = "",
     val scheduledTime: String = "08:00",
-    val status: String = DoseStatus.PENDING.name   // stored as text, read back with DoseStatus.valueOf
+    val status: String = DoseStatus.PENDING.name,  // stored as text, read back with DoseStatus.valueOf
+    val date: String = "",                         // the day this dose belongs to, e.g. "2026-12-14"
+    val actionTime: Long = 0L                      // when the user tapped Taken or Skip (epoch millis)
 )
